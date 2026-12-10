@@ -1,6 +1,6 @@
 {
   "name": "@xan105/markdown",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Web-component to render markdown into html with syntax highlighting",
   "type": "module",
   "exports": "./lib/index.js",
@@ -58,16 +58,16 @@
     "@xan105/qwebsrv": "^1.1.0",
     "@xan105/vanilla-query": "^1.14.1",
     "esbuild": "^0.28.2",
-    "eslint": "^10.12.0",
-    "globals": "^17.13.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "marked-katex-extension": "^5.1.13"
   },
   "dependencies": {
     "highlight.js": "^11.12.0",
-    "marked": "^18.1.0",
+    "marked": "^18.4.1",
     "marked-alert": "^2.1.2",
-    "marked-base-url": "^1.1.10",
-    "marked-gfm-heading-id": "^4.1.4",
+    "marked-base-url": "^1.1.11",
+    "marked-gfm-heading-id": "^4.1.5",
     "marked-highlight": "^2.2.4"
   }
 }
