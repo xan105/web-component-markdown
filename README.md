@@ -13,13 +13,14 @@ Web-component to load an external markdown file (.md) and render it into sanitiz
 - Code syntax highlighting
 - Table of contents
 - Copy code to clipboard
+- Front matter metadata/headers (YAML/TOML)
 - Media embedding (image, audio, video)
 
 🛠 Under the hood it's powered by [Marked](https://github.com/markedjs/marked) and [Highlight.js](https://github.com/highlightjs/highlight.js).
 
 📦 Scoped `@xan105` packages are for my own personal use but feel free to use them.
 
-🤔 Curious to see it in real use? This package powers [my personal blog](https://xan105.com/).
+🤔 Curious to see it in real use? This package powers [my personal blog](https://xan105.com).
 
 [![Published on webcomponents.org](https://img.shields.io/badge/webcomponents.org-published-blue.svg?style=flat-square)](https://www.webcomponents.org/element/@xan105/markdown)
 
@@ -67,10 +68,14 @@ Optional JavaScript API:
     console.error(err);
   });
   
+  //Front matter metadata
+  document.querySelector("#title").textContent = el.metadata.title;
+  document.querySelector("#date").textContent = el.metadata.date;
+  
   //Table of contents
   const toc = el.headings.createElement({ depth: 4 });
   document.querySelector("#toc").replaceWith(toc);
-  
+
   el.addEventListener("intersect", ({detail})=>{
     //Do something when a heading (h1, h2, ...) has entered the top of the viewport
     document.querySelector(`#toc a[href="#${detail.id}"]`).classList.add("active");
@@ -209,6 +214,39 @@ I personally do this for my STL renderer: [xan105/web-component-3DViewer](https:
   }
 ```
 
+Front matter metadata/headers
+=============================
+
+`Front matter` is a metadata block at the very top of a Markdown file, usually in [YAML](https://yaml.org/) or [TOML](https://toml.io/en/) and delimited by two lines of three dashes (---) or plus symbol (+++) that holds metadata about the file, such as its title, date and tags.
+
+Example:
+
+```yaml
+---
+title: Notes from the March meeting
+date: 2026-03-14
+draft: false
+params:
+  author: John Smith
+tags: [work, planning]
+---
+```
+
+There is no standard per say for the Markdown `Front matter` but it's commonly used by static site generators like [Jekyll](https://jekyllrb.com/docs/front-matter/) or [Hugo](https://gohugo.io/content-management/front-matter/).
+
+The parser follows the pseudo-convention of using `---` for YAML and `+++` for TOML.
+
+The metadata are parsed and exposed via the `metadata` property:
+
+```js
+const el = document.querySelect("mark-down");
+await el.render().catch(console.error);
+const metadata = el.metadata;
+console.dir(metadata);
+```
+
+The metadata block delimited with `---` or `+++` at the top of the file is not rendered into HTML.
+
 API
 ===
 
@@ -304,6 +342,38 @@ customElements.define("mark-down", Markdown);
 
     📖 For more details, please kindly see the [HTML Sanitizer API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API).
     
+  
+  - `metadata?: object` _(Read-only)_
+    
+    Front matter metadata as returned by the YAML or TOML parser. 
+    
+    Example:
+
+    ```yaml
+    ---
+    date: 2024-02-02T04:14:54-08:00
+    draft: false
+    params:
+      author: John Smith
+    title: Example
+    weight: 10
+    ---
+    ```
+    
+    This front matter metadata block / header at the top of the Markdown file would return
+    
+    ```json
+    {
+      date: "2024-02-02T04:14:54-08:00",
+      draft: false,
+      params: { 
+        author: "John Smith"
+      },
+      title: "Example",
+      weight: 10
+    }
+    ```
+  
   - `headings: Set<object>` _(Read-only)_
   
     List of all headings (h1, h2, ...) with an id and text content represented as follows:

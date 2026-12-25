@@ -8,7 +8,7 @@ el.$on("change", ()=>{ console.log("change") });
 el.$on("load", ()=>{ console.log("load") });
 el.$on("render", ()=>{ console.log("render") });
 el.$on("success", ()=>{ console.log("success") });
-el.$on("failure", ({ detail })=>{ console.error(detail) });
+el.$on("failure", ({ detail })=>{ console.error("Fail:", detail) });
 el.$on("intersect", ({ detail })=>{ 
   const toc = $select("#toc");
   const active = toc.$select(`a[href="#${detail.id}"]`);
@@ -26,8 +26,10 @@ el.unsafeExtend(markedKatex({
 await el.render().catch(console.error);
 console.timeEnd("render");
 
+console.dir("Metadata:", el.metadata);
+
 const headings = el.headings;
-console.log(headings);
+console.log("Headings:", headings);
 $select("#toc ul").replaceWith(headings.createElement({depth: 2}));
 
 console.log(el.estimateReadingTime() + " min to read");
