@@ -178,7 +178,7 @@ Renders as:
 
 ```html
 <figure>
-  <video controls preload="metadata" width="640px" height="480px">
+  <video controls preload="metadata" width="640" height="480">
     <source src="./mov_bbb.mp4" type="video/mp4">
   </video>
   <figcaption>Big Buck Bunny</figcaption>
@@ -362,7 +362,7 @@ customElements.define("mark-down", Markdown);
     
     This front matter metadata block / header at the top of the Markdown file would return
     
-    ```json
+    ```js
     {
       date: "2024-02-02T04:14:54-08:00",
       draft: false,
